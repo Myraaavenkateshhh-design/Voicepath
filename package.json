@@ -1,0 +1,15 @@
+{
+  "name": "voicepath",
+  "version": "2.0.1",
+  "private": true,
+  "description": "Voice-first university and career guidance for Indian students.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
