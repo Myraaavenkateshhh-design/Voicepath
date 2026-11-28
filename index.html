@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="VoicePath — voice-first university and career guidance for students in India." />
+  <title>VoicePath — Find your direction</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" onclick="switchTab('voice'); return false;" aria-label="VoicePath home">
+        <span class="brand-mark">V</span>
+        <span class="brand-copy">
+          <strong>VoicePath</strong>
+          <small>Voice-first guidance for India</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="voice" onclick="switchTab('voice')">
+          <span class="nav-icon">◉</span> Voice Guide
+        </button>
+        <button class="nav-btn" data-tab="journey" onclick="switchTab('journey')">
+          <span class="nav-icon">▤</span> My Journey
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <label class="sr-only" for="languageSelect">Language</label>
+        <select id="languageSelect" class="language-select" onchange="setLanguage(this.value)">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">हिंदी</option>
+          <option value="te-IN" disabled>తెలుగు (soon)</option>
+        </select>
+        <button class="icon-btn" id="resetBtn" onclick="resetAll()" title="Start over" aria-label="Start over">↺</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="voiceView" class="view active" aria-labelledby="voiceTitle">
+        <div class="voice-layout">
+          <div class="voice-stage">
+            <div class="stage-glow"></div>
+            <div class="eyebrow"><span class="live-dot"></span> Voice-first · English + Hindi</div>
+            <h1 id="voiceTitle">Find your direction,<br /><span>one conversation at a time.</span></h1>
+            <p class="stage-sub" id="stageSub">Tell me what you enjoy, what you're good at, and what you want to explore. I'll ask a few questions and build a plan with you.</p>
+
+            <div class="orb-wrap">
+              <div class="orb-ring ring-one"></div>
+              <div class="orb-ring ring-two"></div>
+              <div class="orb-ring ring-three"></div>
+              <button class="voice-orb" id="micBtn" onclick="toggleListening()" aria-label="Start voice input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <path d="M12 19v3"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">Tap the mic and speak naturally. You can mix English and Hindi.</div>
+            <div class="voice-hint" id="voiceHint">Voice is the main way to use VoicePath. Typing is always available below.</div>
+
+            <div class="starter-row" id="starterRow">
+              <button class="starter-chip" onclick="startSample('I am in Class 11 and I enjoy computers and maths.')">Class 11 · computers</button>
+              <button class="starter-chip" onclick="startSample('I am in Class 12 and I like biology and helping people.')">Class 12 · biology</button>
+              <button class="starter-chip" onclick="startSample('I am a college student interested in business and finance.')">College · business</button>
+            </div>
+          </div>
+
+          <aside class="conversation-panel" aria-label="Conversation">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Live conversation</span>
+                <h2>What we're exploring</h2>
+              </div>
+              <span class="engine-badge" title="No external AI model is connected">Rule-based guide</span>
+            </div>
+
+            <div class="transcript-card">
+              <div class="heard-label" id="heardLabel">I heard</div>
+              <div class="heard-text" id="heardText">Your words will appear here.</div>
+              <div class="confirm-bar" id="confirmBar">
+                <span>Did I understand that correctly?</span>
+                <div class="confirm-actions">
+                  <button class="btn tiny primary" onclick="confirmHeard(true)">Yes</button>
+                  <button class="btn tiny ghost" onclick="confirmHeard(false)">Correct</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+            <form class="type-row" onsubmit="sendTyped(event)">
+              <label class="sr-only" for="typedInput">Type your answer</label>
+              <input id="typedInput" autocomplete="off" placeholder="Type instead…" />
+              <button class="send-btn" type="submit" aria-label="Send typed answer">↑</button>
+            </form>
+            <p class="privacy-note">Your answers stay in this browser. No account or sensitive data needed.</p>
+          </aside>
+        </div>
+
+        <section class="pathway-section" id="pathwaySection" aria-labelledby="pathwayTitle">
+          <div class="section-head">
+            <div>
+              <span class="panel-kicker">Possible directions</span>
+              <h2 id="pathwayTitle">Your pathways will appear here</h2>
+              <p id="pathwaySub">VoicePath suggests a few options — not one fixed career. Each comes with reasons, uncertainties and alternatives.</p>
+            </div>
+            <span class="soft-badge">Illustrative guidance</span>
+          </div>
+          <div class="pathway-grid" id="pathwayGrid">
+            <div class="empty-card">
+              <div class="empty-icon">◇</div>
+              <h3>Start with a conversation</h3>
+              <p>Answer a few questions and you'll see multiple pathways that match your interests, strengths and subjects.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="journeyView" class="view" aria-labelledby="journeyTitle">
+        <div class="journey-head">
+          <div>
+            <span class="eyebrow">My Journey</span>
+            <h1 id="journeyTitle">Your personalised dashboard</h1>
+            <p>Your profile, explored pathways, tasks and progress — saved on this browser.</p>
+          </div>
+          <div class="journey-actions">
+            <button class="btn ghost" onclick="openEditProfile()">Edit profile</button>
+            <button class="btn primary" onclick="switchTab('voice')">Continue conversation</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="dash-card profile-card">
+            <div class="card-head">
+              <h2>Student profile</h2>
+              <button class="text-btn" onclick="openEditProfile()">Edit</button>
+            </div>
+            <div class="profile-identity">
+              <div class="avatar" id="profileAvatar">S</div>
+              <div>
+                <h3 id="profileName">Student</h3>
+                <p id="profileEducation">Education not set</p>
+              </div>
+            </div>
+            <dl class="profile-list">
+              <div><dt>Stream / course</dt><dd id="profileStream">Not set</dd></div>
+              <div><dt>Goal</dt><dd id="profileGoal">Not set</dd></div>
+              <div><dt>Constraints</dt><dd id="profileConstraints">Not set</dd></div>
+            </dl>
+            <div class="chip-block">
+              <span class="chip-label">Interests</span>
+              <div class="chips" id="profileInterests"><span class="muted-chip">Not set</span></div>
+            </div>
+            <div class="chip-block">
+              <span class="chip-label">Strengths</span>
+              <div class="chips" id="profileStrengths"><span class="muted-chip">Not set</span></div>
+            </div>
+          </section>
+
+          <section class="dash-card progress-card">
+            <div class="card-head">
+              <h2>Progress</h2>
+              <span class="soft-badge" id="progressBadge">0%</span>
+            </div>
+            <div class="progress-ring-wrap">
+              <div class="progress-ring" id="progressRing">
+                <div class="progress-inner"><strong id="progressValue">0%</strong><span>complete</span></div>
+              </div>
+              <div class="progress-copy">
+                <h3 id="progressTitle">Your plan is waiting</h3>
+                <p id="progressText">Complete the conversation to generate a personalised action plan.</p>
+              </div>
+            </div>
+            <div class="next-action" id="nextAction">
+              <span class="next-label">Next recommended action</span>
+              <strong id="nextActionText">Start the voice conversation</strong>
+            </div>
+          </section>
+
+          <section class="dash-card pathways-card">
+            <div class="card-head">
+              <h2>Explored pathways</h2>
+              <span class="soft-badge" id="pathwayCount">0</span>
+            </div>
+            <div class="explored-list" id="exploredList">
+              <p class="muted">No pathways explored yet. Start a conversation to see options.</p>
+            </div>
+          </section>
+
+          <section class="dash-card tasks-card">
+            <div class="card-head">
+              <h2>Personalised to-do list</h2>
+              <span class="soft-badge" id="taskCount">0 tasks</span>
+            </div>
+            <div class="task-list" id="taskList">
+              <p class="muted">Your tasks will appear after you complete the conversation.</p>
+            </div>
+          </section>
+
+          <section class="dash-card milestones-card">
+            <div class="card-head">
+              <h2>Upcoming milestones</h2>
+            </div>
+            <div class="timeline" id="milestoneList">
+              <p class="muted">Milestones will appear here.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><strong>VoicePath</strong> is a guidance prototype, not an official admissions service or professional counselling. Recommendations are illustrative. Always verify fees, eligibility, deadlines and scholarships on official websites.</p>
+      <p class="footer-meta">No external AI model is connected. The guidance engine is transparent and rule-based. Data stays in your browser.</p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="panel-kicker">Your details</span>
+          <h2 id="editTitle">Edit profile and goals</h2>
+        </div>
+        <button class="icon-btn" onclick="closeEditProfile()" aria-label="Close">×</button>
+      </div>
+      <form id="editForm" onsubmit="saveProfile(event)">
+        <div class="form-grid">
+          <label>Name (optional)
+            <input id="editName" autocomplete="name" placeholder="What should we call you?" />
+          </label>
+          <label>Education level
+            <select id="editEducation">
+              <option value="">Select</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+              <option>Class 11</option>
+              <option>Class 12</option>
+              <option>College</option>
+            </select>
+          </label>
+          <label>Stream / course
+            <input id="editStream" placeholder="Science, Commerce, B.Tech…" />
+          </label>
+          <label>Goal
+            <input id="editGoal" placeholder="Explore careers, study abroad…" />
+          </label>
+          <label class="full">Interests <span class="label-hint">comma separated</span>
+            <input id="editInterests" placeholder="technology, design, business" />
+          </label>
+          <label class="full">Strengths <span class="label-hint">comma separated</span>
+            <input id="editStrengths" placeholder="analytical, creative, communication" />
+          </label>
+          <label class="full">Preferred subjects <span class="label-hint">comma separated</span>
+            <input id="editSubjects" placeholder="Maths, Computer Science, Economics" />
+          </label>
+          <label class="full">Constraints <span class="label-hint">budget, location, time</span>
+            <input id="editConstraints" placeholder="Moderate budget, prefer a metro city" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" onclick="closeEditProfile()">Cancel</button>
+          <button type="submit" class="btn primary">Save details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
